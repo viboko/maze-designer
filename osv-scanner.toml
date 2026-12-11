@@ -8,3 +8,8 @@
 id = "GHSA-mrhx-c7xc-m3w5" # zod 3, via @lhci/cli / pa11y-ci -> puppeteer -> chromium-bidi
 ignoreUntil = 2027-01-08
 reason = "Dev-only transitive dependency of the accessibility checks, only parsing messages from our own local browser; fix needs zod 4, which chromium-bidi 14 (pinned by lighthouse's puppeteer-core 24) does not support"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g" # glob 7, via @lhci/cli -> chrome-launcher -> rimraf 3 and pa11y-ci -> globby 7
+ignoreUntil = 2027-03-11
+reason = "Dev-only transitive dependency of the accessibility checks; the bug needs an absolute ignore pattern with braces in cwd, which neither caller uses; fix is glob 14, whose API rimraf 3 and globby 7 do not support"
